@@ -1,0 +1,11 @@
+[general]
+import = [
+    "common.toml",
+    "keybindings.toml",
+]
+
+[terminal]
+
+[terminal.shell]
+program = "wsl"
+args = ["-d Ubuntu", "--cd ~"]
