@@ -5,7 +5,6 @@ return {
     lazy = false,   -- This plugin is already lazy
     dependencies = {
         "nvim-neotest/neotest",
-        "MrcJkb/neotest-haskell",
     },
     config = function()
         require("neotest").setup({

@@ -5,9 +5,8 @@ return {
         "nvim-lua/plenary.nvim",
         "nvim-treesitter/nvim-treesitter",
         "antoinemadec/FixCursorHold.nvim",
-        -- "nvim-neotest/neotest-python",
-        -- "nvim-neotest/neotest-jest",
-        -- "nvim-neotest/neotest-go",
+        "nvim-neotest/neotest-python",
+        "MrcJkb/neotest-haskell",
     },
     keys = {
         { "<leader>ut", "<cmd>lua require('neotest').run.run()<cr>",                        desc = "Run Nearest Test" },
@@ -20,49 +19,52 @@ return {
         { "<leader>uS", "<cmd>lua require('neotest').summary.toggle()<cr>",                 desc = "Toggle Summary" },
         { "<leader>uw", "<cmd>lua require('neotest').watch.toggle(vim.fn.expand('%'))<cr>", desc = "Toggle Watch File" },
     },
-    opts = {
-        adapters = {
-            -- add your language adapters here, e.g.:
-            -- require("neotest-python")({ dap = { justMyCode = false } }),
-            -- require("neotest-jest")({}),
-            -- require("neotest-go")({}),
-        },
-        status = {
-            virtual_text = true,
-            signs = true,
-        },
-        output = {
-            open_on_run = false,
-        },
-        quickfix = {
-            open = false,
-        },
-        summary = {
-            animated = true,
-            enabled = true,
-            expand_errors = true,
-            follow = true,
-            mappings = {
-                attach       = "a",
-                clear_marked = "M",
-                clear_target = "T",
-                debug        = "d",
-                debug_marked = "D",
-                expand       = { "<cr>", "<2-LeftMouse>" },
-                expand_all   = "e",
-                help         = "?",
-                jump         = "i",
-                mark         = "m",
-                next_failed  = "J",
-                output       = "o",
-                prev_failed  = "K",
-                run          = "r",
-                run_marked   = "R",
-                short        = "O",
-                stop         = "s",
-                target       = "t",
-                watch        = "w",
+    config = function ()
+        require("neotest").setup({
+            adapters = {
+                require("neotest-python")({
+                    python = ".venv/bin/python",
+                    pytest_discover_instances = true,
+                }),
+                require("neotest-haskell"),
             },
-        },
-    },
+            status = {
+                virtual_text = true,
+                signs = true,
+            },
+            output = {
+                open_on_run = false,
+            },
+            quickfix = {
+                open = false,
+            },
+            summary = {
+                animated = true,
+                enabled = true,
+                expand_errors = true,
+                follow = true,
+                mappings = {
+                    attach       = "a",
+                    clear_marked = "M",
+                    clear_target = "T",
+                    debug        = "d",
+                    debug_marked = "D",
+                    expand       = { "<cr>", "<2-LeftMouse>" },
+                    expand_all   = "e",
+                    help         = "?",
+                    jump         = "i",
+                    mark         = "m",
+                    next_failed  = "J",
+                    output       = "o",
+                    prev_failed  = "K",
+                    run          = "r",
+                    run_marked   = "R",
+                    short        = "O",
+                    stop         = "s",
+                    target       = "t",
+                    watch        = "w",
+                },
+            },
+        })
+    end,
 }

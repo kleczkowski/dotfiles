@@ -23,6 +23,7 @@ return { -- Autocompletion
             opts = {},
         },
         -- "folke/lazydev.nvim",
+        "Kaiser-Yang/blink-cmp-avante",
     },
     ---@module 'blink.cmp'
     ---@type blink.cmp.Config
@@ -42,6 +43,11 @@ return { -- Autocompletion
             default = { "lsp", "path", "snippets", "buffer" },
             providers = {
                 lazydev = { module = "lazydev.integrations.blink", score_offset = 100 },
+                avante = {
+                    module = "blink-cmp-avante",
+                    name = "Avante",
+                    opts = {},
+                }
             },
         },
         snippets = { preset = "luasnip" },
