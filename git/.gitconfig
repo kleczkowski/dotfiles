@@ -8,6 +8,7 @@
 	pager = delta
 	eol = lf
 	autocrlf = input
+	excludesFile = $HOME/.dotfiles/git/.gitignore
 [column]
 	ui = auto
 [branch]
