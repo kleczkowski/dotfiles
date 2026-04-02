@@ -10,3 +10,4 @@ plugins=(git gitignore direnv)
 
 source $ZSH/oh-my-zsh.sh
 
+source $HOME/.env
