@@ -1,7 +1,8 @@
 [general]
 live_config_reload = true
 import = [
-    "alacritty-theme/themes/catppuccin.toml",
+    "catppuccin/catppuccin-latte.toml",
+    # "catppuccin/catppuccin-mocha.toml",
 ] 
 
 [env]
@@ -16,7 +17,6 @@ dynamic_title = true
 startup_mode = "Windowed"
 dynamic_padding = true
 decorations = "Full"
-decorations_theme_variant = "Dark"
 
 [window.padding]
 x = 8
