@@ -1,5 +1,15 @@
 export PATH="$HOME/.local/bin:$HOME/.local/share/fnm:/opt/homebrew/bin:/usr/local/bin:$PATH"
 
+if [ -d /opt/homebrew/opt/openjdk@25 ]; then
+    export JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home
+elif [ -d /usr/local/opt/openjdk@25 ]; then
+    export JAVA_HOME=/usr/local/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home
+fi
+
+if [ -n "${JAVA_HOME:-}" ]; then
+    export PATH="$JAVA_HOME/bin:$PATH"
+fi
+
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 [ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env"
 export PATH="$HOME/.ghcup/bin:$PATH"

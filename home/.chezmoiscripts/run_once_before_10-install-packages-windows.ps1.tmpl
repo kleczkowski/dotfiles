@@ -5,7 +5,8 @@ $packages = @(
     "Git.Git",
     "Schniz.fnm",
     "Python.Python.3.14",
-    "Rustlang.Rustup"
+    "Rustlang.Rustup",
+    "Microsoft.OpenJDK.25"
 )
 
 foreach ($package in $packages) {
@@ -25,6 +26,11 @@ $env:Path = "$(Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links');$(Join-Path
 fnm install --lts
 fnm default lts-latest
 rustup default stable
+
+winget list --id Microsoft.OpenJDK.25 --exact --accept-source-agreements | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    throw "Microsoft Build of OpenJDK 25 LTS installation failed."
+}
 
 if (-not (Get-Command bun -ErrorAction SilentlyContinue)) {
     powershell -NoProfile -Command "irm bun.sh/install.ps1 | iex"

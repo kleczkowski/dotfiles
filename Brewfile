@@ -15,3 +15,6 @@ brew "bun"
 brew "fnm"
 brew "ghcup"
 brew "python"
+
+# Latest OpenJDK LTS. Homebrew selects the native Apple Silicon or Intel bottle.
+brew "openjdk@25"
