@@ -1,0 +1,42 @@
+{{ if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = "Stop"
+
+$packages = @(
+    "Git.Git",
+    "Schniz.fnm",
+    "Python.Python.3.14",
+    "Rustlang.Rustup"
+)
+
+foreach ($package in $packages) {
+    winget install --id $package --exact --silent --disable-interactivity --accept-package-agreements --accept-source-agreements
+}
+
+winget install `
+    --id Microsoft.VisualStudio.2022.BuildTools `
+    --exact `
+    --silent `
+    --disable-interactivity `
+    --accept-package-agreements `
+    --accept-source-agreements `
+    --override "--wait --quiet --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+
+$env:Path = "$(Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links');$(Join-Path $HOME '.cargo\bin');$env:Path"
+fnm install --lts
+fnm default lts-latest
+rustup default stable
+
+if (-not (Get-Command bun -ErrorAction SilentlyContinue)) {
+    powershell -NoProfile -Command "irm bun.sh/install.ps1 | iex"
+}
+
+$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+if (-not (Test-Path $vswhere)) {
+    throw "Visual Studio Build Tools installation failed: vswhere.exe was not found."
+}
+
+$vsInstallPath = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+if (-not $vsInstallPath) {
+    throw "Visual Studio C++ Build Tools workload was not found."
+}
+{{ end -}}

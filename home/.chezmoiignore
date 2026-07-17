@@ -1,0 +1,13 @@
+{{ if eq .chezmoi.os "windows" }}
+.zshenv
+.zshrc
+.cabal
+.stack
+.config
+.chezmoiscripts/10-install-packages-unix.sh
+.chezmoiscripts/20-install-haskell.sh
+{{ else }}
+Documents
+AppData
+.chezmoiscripts/10-install-packages-windows.ps1
+{{ end }}
