@@ -3,12 +3,13 @@
 	email = konrad@kleczkow.ski
 	username = kleczkowski
 [core]
-	editor = {{ if eq .chezmoi.os "windows" }}notepad{{ else }}vim{{ end }}
+	editor = vim
 	whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
-	pager = delta
 	eol = lf
 	autocrlf = input
 	excludesFile = $HOME/.gitignore
+[include]
+	path = ~/.config/git/extras.conf
 [column]
 	ui = auto
 [branch]
@@ -20,15 +21,13 @@
 [checkout]
 	defaultRemote = origin
 [rerere]
-	enabled = 1
-	autoupdate = 1
+	enabled = true
+	autoupdate = true
 [diff]
 	algorithm = histogram
 	colorMoved = plain
 	renames = true
-{{ if ne .chezmoi.os "windows" -}}
 	tool = vimdiff
-{{ end -}}
 [difftool]
 	prompt = false
 [push]
@@ -60,70 +59,38 @@
 	changed = yellow bold
 	untracked = red bold
 [web]
-	browser = {{ if eq .chezmoi.os "darwin" }}open{{ else if eq .chezmoi.os "windows" }}start{{ else if (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}wslview{{ else }}xdg-open{{ end }}
-[delta]
-	features = line-numbers decorations
-	line-numbers = true
-[delta "decorations"]
-	minus-style = red bold normal
-	plus-style = green bold normal
-	minus-emph-style = white bold red
-	minus-non-emph-style = red bold normal
-	plus-emph-style = white bold green
-	plus-non-emph-style = green bold normal
-	file-style = yellow bold none
-	file-decoration-style = yellow box
-	hunk-header-style = magenta bold
-	hunk-header-decoration-style = magenta box
-	minus-empty-line-marker-style = normal normal
-	plus-empty-line-marker-style = normal normal
-	line-numbers-right-format = "{np:^4}│ "
-[trim]
-	bases = master,main
-	protected = *production
-[sequence]
-	editor = interactive-rebase-tool
-[filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
+	browser = {{ if eq .chezmoi.os "darwin" }}open{{ else }}xdg-open{{ end }}
 [alias]
+	# Stage and apply patches.
 	a = add --all
 	ai = add -i
-	#############
 	ap = apply
 	as = apply --stat
 	ac = apply --check
-	#############
-	ama = am --abort
-	amr = am --resolved
-	ams = am --skip
-	#############
+
+	# Branches and blame.
 	b = branch
 	ba = branch -a
 	bd = branch -d
-	bdd = branch -D
 	br = branch -r
 	bc = rev-parse --abbrev-ref HEAD
 	bu = !git rev-parse --abbrev-ref --symbolic-full-name "@{u}"
-	bs = !git-branch-status
-	#############
 	bl = blame -w
 	bll = blame -w -L
 	blm = blame -w -C -C -C
 	blml = blame -w -C -C -C -L
-	#############
+
+	# Commits and cloning.
 	c = commit
 	ca = commit -a
 	cm = commit -m
+	cma = commit -am
 	cam = commit -am
 	cem = commit --allow-empty -m
 	cd = commit --amend
 	cdn = commit --amend --no-edit
 	cad = commit -a --amend
 	ced = commit --allow-empty --amend
-	#############
 	cl = clone
 	cld = clone --depth 1
 	clg = !sh -c 'git clone https://github.com/$1' -
@@ -131,11 +98,11 @@
 	clsp = !sh -c 'git clone git@git.sr.ht:~$1' -
 	clgu = !sh -c 'git clone git@github.com:$(git config --get user.username)/$1' -
 	clsu = !sh -c 'git clone git@git.sr.ht:~$(git config --get user.username)/$1' -
-	#############
+
+	# Cherry-picks, diffs, and history.
 	cp = cherry-pick
 	cpa = cherry-pick --abort
 	cpc = cherry-pick --continue
-	#############
 	d = diff
 	dc = diff --cached
 	dk = diff --check
@@ -143,88 +110,52 @@
 	dt = difftool
 	dtc = difftool --cached
 	dw = diff --word-diff
-	#############
-	f = fetch
-	fo = fetch origin
-	fu = fetch upstream
-	#############
-	fp = format-patch
-	#############
-	fk = fsck
-	#############
-	g = grep -p
-	#############
 	l = log --oneline
 	lg = log --oneline --graph --decorate
 	ll = log -L
 	lf = log -S
-	#############
 	ls = ls-files
 	lsf = !git ls-files | grep -i
-	#############
+
+	# Fetch, merge, pull, and push.
+	f = fetch
+	fo = fetch origin
+	fu = fetch upstream
+	fp = format-patch
+	fk = fsck
+	g = grep -p
 	m = merge
 	ma = merge --abort
 	mc = merge --continue
 	ms = merge --skip
-	#############
-	o = checkout
-	om = checkout master
-	ob = checkout -b
-	#############
-	pr = prune -v
-	#############
+	pl = pull
+	pb = pull --rebase
+	plo = pull origin
+	pbo = pull --rebase origin
+	ploc = !git pull origin $(git bc)
+	pboc = !git pull --rebase origin $(git bc)
+	plu = pull upstream
+	pluc = !git pull upstream $(git bc)
+	pbuc = !git pull --rebase upstream $(git bc)
 	ps = push
 	psf = push --force-with-lease
 	psu = push -u
 	pst = push --tags
-	#############
 	pso = push origin
 	psao = push --all origin
 	psfo = push --force-with-lease origin
 	psuo = push -u origin
-	#############
-	psom = push origin master
-	psaom = push --all origin master
-	psfom = push --force-with-lease origin master
-	psuom = push -u origin master
 	psoc = !git push origin $(git bc)
 	psaoc = !git push --all origin $(git bc)
 	psfoc = !git push --force-with-lease origin $(git bc)
 	psuoc = !git push -u origin $(git bc)
-	psdc = !git push origin :$(git bc)
-	#############
-	pl = pull
-	pb = pull --rebase
-	#############
-	plo = pull origin
-	pbo = pull --rebase origin
-	plom = pull origin master
-	ploc = !git pull origin $(git bc)
-	pbom = pull --rebase origin master
-	pboc = !git pull --rebase origin $(git bc)
-	#############
-	plu = pull upstream
-	plum = pull upstream master
-	pluc = !git pull upstream $(git bc)
-	pbum = pull --rebase upstream master
-	pbuc = !git pull --rebase upstream $(git bc)
-	#############
+
+	# Rebase, remotes, and status.
 	rb = rebase
 	rba = rebase --abort
 	rbc = rebase --continue
 	rbi = rebase --interactive
 	rbs = rebase --skip
-	#############
-	re = reset
-	rh = reset HEAD
-	reh = reset --hard
-	rem = reset --mixed
-	res = reset --soft
-	rehh = reset --hard HEAD
-	remh = reset --mixed HEAD
-	resh = reset --soft HEAD
-	rehom = reset --hard origin/master
-	#############
 	r = remote
 	ra = remote add
 	rr = remote rm
@@ -234,21 +165,15 @@
 	rs = remote show
 	rao = remote add origin
 	rau = remote add upstream
-	rro = remote remove origin
-	rru = remote remove upstream
 	rso = remote show origin
 	rsu = remote show upstream
 	rpo = remote prune origin
 	rpu = remote prune upstream
-	#############
-	rmf = rm -f
-	rmrf = rm -r -f
-	#############
 	s = status
 	sb = status -s -b
-	#############
+
+	# Stashes, tags, worktrees, submodules, and index flags.
 	sa = stash apply
-	sc = stash clear
 	sd = stash drop
 	sl = stash list
 	sp = stash pop
@@ -257,44 +182,17 @@
 	sw = stash show
 	st = !git stash list | wc -l 2>/dev/null | grep -oEi '[0-9][0-9]*'
 	snap = !git stash save 'snapshot: $(date)' && git stash apply 'stash@{0}'
-	#############
 	t = tag
 	td = tag -d
-	#############
 	w = show
-	#############
 	wa = worktree add
 	wl = worktree list
 	wp = worktree prune
 	wr = worktree remove
 	wx = worktree repair
-	#############
 	subadd = !sh -c 'git submodule add https://github.com/$1 $2/$(basename $1)' -
-	subrm = !sh -c 'git submodule deinit -f -- $1 && rm -rf .git/modules/$1 && git rm -f $1' -
 	subup = submodule update --init --recursive
-	subpull = submodule foreach 'git pull --tags -f origin master || git pull --tags -f origin main || git pull --tags -f origin development'
 	subsync = submodule sync --recursive
-	#############
 	assume = update-index --assume-unchanged
 	unassume = update-index --no-assume-unchanged
 	assumed = !git ls -v | grep ^h | cut -c 3-
-	unassumeall = !git assumed | xargs git unassume
-	assumeall = !git status -s | awk {'print $2'} | xargs git assume
-	#############
-	bump = !sh -c 'git commit -am \"Version bump v$1\" && git psuoc && git release $1' -
-	release = !sh -c 'git tag v$1 && git pst' -
-	unrelease = !sh -c 'git tag -d v$1 && git pso :v$1' -
-	#############
-	behind = !git rev-list --left-only --count $(git bu)...HEAD
-	ahead = !git rev-list --right-only --count $(git bu)...HEAD
-	#############
-	merged = !sh -c 'git om && git plom && git trim'
-	ignore = !sh -c 'echo "$1" >> .git/info/exclude' -
-	aliases = !git config -l | grep alias | cut -c 7-
-	bare = !sh -c 'git symbolic-ref HEAD refs/heads/$1 && git rm --cached -r . && git clean -xfd' -
-	whois = !sh -c 'git log -i -1 --author=\"$1\" --pretty=\"format:%an <%ae>\"' -
-	serve = daemon --reuseaddr --verbose --base-path=. --export-all ./.git
-	ours = "!f() { git checkout --ours $@ && git add $@; }; f"
-	theirs = "!f() { git checkout --theirs $@ && git add $@; }; f"
-	subrepo = !sh -c 'git filter-branch --prune-empty --subdirectory-filter $1 master' -
-	human = name-rev --name-only --refs=refs/heads/*
